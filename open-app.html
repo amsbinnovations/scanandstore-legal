@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Open Scan & Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Open Scan & Store</h1>
+  <div class="card">
+    <p id="message">Opening the app…</p>
+    <p><a id="open" href="#" style="display:none">Open Scan & Store</a></p>
+    <p class="muted">Open this page on the phone where Scan & Store is installed. On a computer it cannot open the app.</p>
+  </div>
+  <footer>Scan & Store is published by amsbinnovations.</footer>
+</div>
+<script>
+  // Hands the emailed link over to the app. Only these three destinations are allowed.
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var to = params.get('to');
+    var code = params.get('code');
+    var allowed = ['verify-email', 'confirm-email-change', 'reset-password'];
+    var message = document.getElementById('message');
+    var link = document.getElementById('open');
+    if (allowed.indexOf(to) === -1 || !code) {
+      message.textContent = 'This link is not complete. Open the link from your email again.';
+      return;
+    }
+    var target = 'scanandstore://' + to + '?code=' + encodeURIComponent(code);
+    link.href = target;
+    link.style.display = 'inline';
+    message.textContent = 'If the app does not open by itself, tap the link below.';
+    window.location.href = target;
+  })();
+</script>
+</body>
+</html>
